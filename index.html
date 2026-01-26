@@ -4,7 +4,11 @@
 <meta charset="UTF-8" />
 <title>曹贼拿命来🙄</title>
 <style>
+
+    /* 所有元素统一盒模型 */
 *{box-sizing:border-box}
+
+/* 页面主体 */
 body{
     
     min-height:100vh;
@@ -16,6 +20,7 @@ body{
         linear-gradient(180deg,#07091d,#030314);
     font-family:Arial;
     color:#fff;
+    /* 禁止滚动条 */
     overflow:hidden;
 }
 body::before{
@@ -31,7 +36,7 @@ body::before{
     z-index:-1;
 }
 
-
+/* 固定老虎机边框大小，不随窗口缩放影响 */
 .container{
     width:720px;
     position:fixed;
@@ -39,9 +44,9 @@ body::before{
     top:50%;
     transform:translate(-50%,-50%);
 }
-
+/* 顶部信息栏：标题 + 余额 */
 .top{display:flex;justify-content:space-between;margin-bottom:10px;}
-.machine{display:flex;gap:12px;}
+.machine{display:flex;gap:12px;margin-bottom: 18px;  margin-top: 18px;}
 .reel,.mult-reel{
     width:110px;height:330px;background:#000;
     border-radius:14px;overflow:hidden;position:relative;
@@ -149,6 +154,24 @@ button{
         hudPulse 1.6s ease-in-out infinite alternate;
 }
 
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.015),
+            rgba(255,255,255,0.015) 1px,
+            transparent 2px,
+            transparent 4px
+        );
+
+    opacity: 0.35;
+    z-index: 1;
+}
 
 
 @keyframes cyberPop{
@@ -195,19 +218,252 @@ button{
     }
 }
 
+/* ========== 新增 BIG BONUS 样式 ========== */
+.big-bonus{
+    position:fixed;
+    inset:0;
+    background:
+       radial-gradient(circle at center,
+            rgba(28, 31, 31, 0.68),
+            transparent 65%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:10000;
+}
+.big-bonus h1{
+    font-size:64px;
+    letter-spacing:6px;
+    color:#ffd700;
+    text-shadow:0 0 30px #ffd400;
+}
+.big-bonus .bonus-amount{
+    font-size:88px;
+    font-weight:bold;
+    text-shadow:0 0 30px #00ffff;
+}
+.bet-buttons{
+    margin-top:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.bet-buttons button{
+    min-width:56px;
+    padding:6px 10px;
+    font-size:14px;
+    border-radius:6px;
+    border:1px solid #4defff;
+    background:rgba(10,30,50,0.9);
+    color:#4defff;
+    cursor:pointer;
+    transition:all .2s ease;
+    box-shadow:0 0 6px rgba(77,239,255,0.4);
+}
+
+.bet-buttons button:hover{
+    background:#4defff;
+    color:#000;
+}
+
+.bet-buttons button.active{
+    background:#00e5ff;
+    color:#000;
+    box-shadow:0 0 12px #00e5ff;
+}
+.bet-box{
+    position:relative;
+    width:fit-content;
+}
+
+.bet-buttons{
+    position:absolute;
+    top:42px;
+    left:0;
+    background:rgba(5,15,30,0.76);
+    border:1px solid #4defff;
+    border-radius:10px;
+    padding:10px;
+    display:none;
+    flex-wrap:wrap;
+    gap:8px;
+    z-index:20;
+    box-shadow:0 0 18px rgba(77,239,255,0.6);
+}
+
+.bet-buttons.show{
+    display:flex;
+}
+
+.bet-buttons button{
+    min-width:60px;
+    padding:6px 10px;
+    font-size:14px;
+    border-radius:6px;
+    border:1px solid #4defff;
+    background:transparent;
+    color:#4defff;
+    cursor:pointer;
+}
+
+.bet-buttons button:hover{
+    background:#4defff;
+    color:#000;
+}
+
+.slot-title {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 10px;
+
+    /* 基础银色 */
+    color: #c0c0c0;
+
+    /* 背景渐变光束 */
+    background: linear-gradient(
+        72deg,          /* 光线角度 72度 */
+        transparent 0%,
+        #f1f3f3 40%,    /* 青蓝色光 */
+        #00ffff 60%,
+        transparent 100%
+    );
+    background-size: 200% 100%;  /* 扩大宽度用于动画滑动 */
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* 光束动画 + 霓虹发光 */
+    text-shadow:
+        0 0 6px rgba(0,255,255,0.5),
+        0 0 12px rgba(0,255,255,0.4);
+
+    animation: lightSweep 3s linear infinite;
+}
+
+/* 光束滑过动画 */
+@keyframes lightSweep {
+    0% {
+        background-position: -100% 0;
+    }
+    100% {
+        background-position: 100% 0;
+    }
+}
+
+
+/* 横向渐变流动 */
+@keyframes slotFlow{
+    0%{
+        background-position: 0% 50%;
+    }
+    100%{
+        background-position: 300% 50%;
+    }
+}
+
+/* 霓虹呼吸光效 */
+@keyframes glowPulse{
+    0%,100%{
+        text-shadow:
+            0 0 6px rgba(231, 230, 230, 0.6),
+            0 0 12px rgba(0,255,255,0.5),
+            0 0 24px rgba(0,255,255,0.4);
+    }
+    50%{
+        text-shadow:
+            0 0 10px rgba(233, 231, 231, 0.9),
+            0 0 20px rgba(0,255,255,0.8),
+            0 0 36px rgba(0,255,255,0.7);
+    }
+}
+
+.slot-title.big{
+    animation:
+        slotFlow 1.2s linear infinite,
+        glowPulse 0.8s ease-in-out infinite,
+        shake 0.3s linear infinite;
+}
+@keyframes shake{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(1px,-1px)}
+    50%{transform:translate(-1px,1px)}
+    75%{transform:translate(1px,1px)}
+    100%{transform:translate(0,0)}
+}
+.energy-bg {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        repeating-linear-gradient(
+            120deg,
+            rgba(0,255,255,0.045) 0px,
+            rgba(0,255,255,0.045) 1px,
+            transparent 60px,
+            transparent 120px
+        );
+
+    transform: translate3d(0, 0, 0);
+    animation: energyDrift 22s linear infinite;
+
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+@keyframes energyDrift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(300px, 150px, 0);
+    }
+}
+
+@keyframes energyMove {
+    from { background-position: 0 0; }
+    to   { background-position: 800px 400px; }
+}
+
 </style>
 </head>
 <body>
 <div class="container">
     <div class="top">
-        <div><h2>曹贼SLOT</h2></div>
+        <div class="slot-title">曹贼&nbsp;SLOT</div>
+
         <div>余额：<span id="balance">100</span></div>
     </div>
 
+   <div class="bet-box" id="betBox">
     <div class="bet-container">
-        <label for="betAmount">投注金额:</label>
+        <label>投注金额:</label>
         <input type="number" id="betAmount" value="1" min="1">
     </div>
+
+    <div class="bet-buttons" id="betButtons">
+        <button data-bet="1">1</button>
+        <button data-bet="3">3</button>
+        <button data-bet="5">5</button>
+        <button data-bet="10">10</button>
+        <button data-bet="20">20</button>
+        <button data-bet="50">50</button>
+        <button data-bet="100">100</button>
+        <button data-bet="1000">1000</button>
+        <button data-bet="2000">2000</button>
+        <button data-bet="5000">5000</button>
+        <button data-bet="10000">10000</button>
+    </div>
+</div>
+
 
     <div class="machine">
         <div class="reel"><div class="track"></div><div class="center-line"></div></div>
@@ -223,6 +479,7 @@ button{
 
     <div class="history" id="history"></div>
 </div>
+<div class="energy-bg"></div>
 
 <script>
 const symbols=["🍒","🍋","🔔","🍉","🍇","🍊","⭐","💎"];
@@ -235,6 +492,7 @@ const balanceEl=document.getElementById("balance");
 const betInput=document.getElementById("betAmount");
 
 let balance=100,auto=false;
+let isBigBonusPlaying = false; // 新增变量
 
 function build(track,arr){
     track.innerHTML="";
@@ -264,13 +522,18 @@ function randomMultiplier(){
 
 function spin(){
 
-    /* ======== 新增：余额耗尽拦截（赛博边框提示）======== */
+
+    // ===== 余额为 0 的硬拦截 =====
     if(balance <= 0){
-        showCyberWarning("NO BALANCE");
+        showCyberWarning("没钱了，菜鸡");
         auto = false;
         return;
     }
-    /* ================================================= */
+
+    if(isBigBonusPlaying) return;
+
+
+    if(isBigBonusPlaying) return; // BIG BONUS 播放中阻止 spin
 
     const bet=Math.min(Math.max(1,parseInt(betInput.value)||1),balance);
 
@@ -328,24 +591,40 @@ function spin(){
         const middleSymbol = results[1];
 
         if(isWin){
-            const win=symbolMultiplier[middleSymbol]*middleMult*bet;
-            balance+=win;
-            balanceEl.textContent=balance;
+            const win = symbolMultiplier[middleSymbol]*middleMult*bet;
 
-            coinEffect(win);
-            meteorEffect();
-            fireworkEffect();
-            showWinNumber(win);
+            if(win >= bet*20){ // BIG BONUS
+            if (win >= bet * 20) { // BIG BONUS
 
-            reels.forEach(r=>r.classList.add("win"));
-            setTimeout(()=>reels.forEach(r=>r.classList.remove("win")),800);
+    log(`投注${bet}！BIG BONUS！${middleSymbol.repeat(3)} ×${middleMult} +${win}`);
 
-            log(`投注${bet}！大奖！${middleSymbol.repeat(3)} ×${middleMult} +${win}`);
+    showBigBonus(win, () => {
+        balance += win;
+        balanceEl.textContent = balance;
+        if (auto) spin();
+    });
+}
+
+            }else{
+                balance += win;
+                balanceEl.textContent = balance;
+
+                coinEffect(win);
+                meteorEffect();
+                fireworkEffect();
+                showWinNumber(win);
+
+                reels.forEach(r=>r.classList.add("win"));
+                setTimeout(()=>reels.forEach(r=>r.classList.remove("win")),800);
+
+                log(`投注${bet}！大奖！${middleSymbol.repeat(3)} ×${middleMult} +${win}`);
+                if(auto) spin(); // 普通中奖完成后自动 spin
+            }
         }else{
             log(`投注${bet}：未中：${results.join("")} ×${middleMult}`);
+            if(auto) spin(); // 未中奖也自动 spin
         }
 
-        if(auto) spin();
     },2600);
 }
 
@@ -415,8 +694,92 @@ function showCyberWarning(text){
     box.textContent=text;
     document.body.appendChild(box);
 
-    setTimeout(()=>box.remove(),4600);
+    setTimeout(()=>box.remove(),1000);
 }
+
+/* ========== 新增 BIG BONUS 函数 ========== */
+function showBigBonus(win, done){
+    isBigBonusPlaying = true;
+
+    const box = document.createElement("div");
+    box.className = "big-bonus";
+    box.innerHTML = `<h1>BIG BONUS</h1><div class="bonus-amount">0</div>`;
+    document.body.appendChild(box);
+
+    let cur = 0;
+    const amountEl = box.querySelector(".bonus-amount");
+
+    const timer = setInterval(()=>{
+        cur += Math.ceil(win / 80);
+        if(cur >= win){
+            cur = win;
+            clearInterval(timer);
+            injectToBalance(box, done);
+        }
+        amountEl.textContent = cur;
+    }, 30);
+}
+
+function injectToBalance(box, cb){
+    const target = balanceEl.getBoundingClientRect();
+
+    for(let i=0;i<40;i++){
+        const p = document.createElement("div");
+        p.className = "meteorTrail";
+        p.style.left = "50%";
+        p.style.top = "50%";
+        p.style.setProperty("--dx",(Math.random()*200-100)+"px");
+        p.style.setProperty("--dy",(Math.random()*-300-150)+"px");
+        p.style.setProperty("--rot",(Math.random()*360)+"deg");
+        p.style.animation="trailFly 0.9s forwards";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),1500);
+    }
+
+    setTimeout(()=>{
+        box.remove();
+        isBigBonusPlaying = false;
+        cb && cb();
+    },1500);
+    function showCyberWarning(text){
+    if(document.querySelector(".cyber-warning")) return;
+
+    const box=document.createElement("div");
+    box.className="cyber-warning";
+    box.textContent=text;
+    document.body.appendChild(box);
+
+    // 2 秒后移除
+    setTimeout(()=>box.remove(),2000);
+}
+
+}
+const betBox = document.getElementById("betBox");
+const betButtons = document.getElementById("betButtons");
+
+// 点击输入框 → 展开投注按钮
+betInput.addEventListener("focus", () => {
+    betButtons.classList.add("show");
+});
+
+// 点击某个投注档位
+betButtons.addEventListener("click", e => {
+    if(e.target.tagName !== "BUTTON") return;
+
+    const value = parseInt(e.target.dataset.bet);
+    betInput.value = Math.min(value, balance);
+
+    betButtons.classList.remove("show");
+});
+
+// 点击页面其他地方 → 收起
+document.addEventListener("click", e => {
+    if(!betBox.contains(e.target)){
+        betButtons.classList.remove("show");
+    }
+});
+title.classList.add("big");
+
 
 </script>
 </body>
